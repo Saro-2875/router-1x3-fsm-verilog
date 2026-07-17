@@ -1,0 +1,102 @@
+ Router 1x3 FSM-Based Verilog Design
+
+ Overview
+
+This project implements a 1x3 Packet Router using Verilog HDL. The router receives packets from a single input port and routes them to one of three output ports based on the destination address present in the packet header.
+
+The design uses a Finite State Machine (FSM) for packet processing and control signal generation. FIFO buffers are used at the output ports to store routed packets temporarily.
+
+Features
+
+* Verilog RTL Design
+* FSM-Based Control Unit
+* 1 Input Port, 3 Output Ports
+* FIFO-Based Packet Storage
+* Header Detection and Routing
+* Parity Checking
+* Synchronization Logic
+* Functional Simulation and Verification
+
+Block Diagram
+
+Input Data
+|
+v
++-------------+
+| Register |
++-------------+
+|
+v
++-------------+
+| FSM |
++-------------+
+|
+v
++-------------+
+|Synchronizer |
++-------------+
+|
++-----+-----+-----+
+| | |
+v v v
+FIFO0 FIFO1 FIFO2
+| | |
+v v v
+Out0 Out1 Out2
+
+ Modules
+
+router_top.v
+
+Top-level integration module.
+
+ fsm_router.v
+
+Controls packet flow using FSM states.
+
+ fifo.v
+
+Stores packets before transmission.
+
+ synchronizer.v
+
+Generates write enable signals and synchronizes data flow.
+
+ router_reg.v
+
+Captures packet headers and parity information.
+
+ tb_router.v
+
+Testbench for functional verification.
+
+ FSM States
+
+* DECODE_ADDRESS
+* LOAD_FIRST_DATA
+* LOAD_DATA
+* FIFO_FULL_STATE
+* LOAD_AFTER_FULL
+* CHECK_PARITY_ERROR
+* LOAD_PARITY
+* WAIT_TILL_EMPTY
+
+Tools Used
+
+* Xilinx Vivado
+* ModelSim
+* Verilog HDL
+
+Learning Outcomes
+
+* Finite State Machine Design
+* Packet Routing Concepts
+* FIFO Implementation
+* RTL Design Methodology
+* Digital Verification
+
+Author
+
+Saravanan
+ECE Undergraduate
+VLSI Design Enthusiast
